@@ -1,4 +1,3 @@
-import os
 import pandas as pd
 
 
@@ -6,7 +5,7 @@ def main():
   print("=== Task 3: Data Cleaning ===\n")
 
   # Load raw dataset
-  csv_path = os.path.join(os.path.dirname(__file__), "student_performance.csv")
+  csv_path = "student_performance.csv"
   df = pd.read_csv(csv_path)
 
   # --- BEFORE CLEANING ANALYSIS ---

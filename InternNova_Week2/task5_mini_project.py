@@ -1,4 +1,3 @@
-import os
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -7,8 +6,7 @@ def main():
   print("=== Task 5: Mini Project — Student Performance Data Analysis ===\n")
 
   # 1. Data Handling: Load Dataset & Inspect
-  base_dir = os.path.dirname(__file__)
-  df = pd.read_csv(os.path.join(base_dir, "student_performance.csv"))
+  df = pd.read_csv("student_performance.csv")
 
   print("--- Dataset Info (Before Cleaning) ---")
   print(f"Rows: {df.shape[0]}, Columns: {df.shape[1]}")
@@ -57,7 +55,7 @@ def main():
   plt.ylabel("Number of Students")
   plt.grid(axis="y", linestyle="--", alpha=0.5)
   plt.tight_layout()
-  plt.savefig(os.path.join(base_dir, "mini_chart1_pass_fail.png"), dpi=150)
+  plt.savefig("mini_chart1_pass_fail.png", dpi=150)
   plt.show()
 
   # Chart 2: Attendance vs Marks (Scatter Plot)
@@ -70,9 +68,7 @@ def main():
   plt.ylabel("Marks")
   plt.grid(True, linestyle="--", alpha=0.5)
   plt.tight_layout()
-  plt.savefig(
-      os.path.join(base_dir, "mini_chart2_attendance_marks.png"), dpi=150
-  )
+  plt.savefig("mini_chart2_attendance_marks.png", dpi=150)
   plt.show()
 
   # Chart 3: Department-wise Pass Distribution (Pie Chart)
@@ -87,7 +83,7 @@ def main():
   )
   plt.title("Student Distribution by Department", fontsize=13, fontweight="bold")
   plt.tight_layout()
-  plt.savefig(os.path.join(base_dir, "mini_chart3_dept_pie.png"), dpi=150)
+  plt.savefig("mini_chart3_dept_pie.png", dpi=150)
   plt.show()
 
   print("\nAll 3 Mini Project charts generated and saved in InternNova_Week2!")

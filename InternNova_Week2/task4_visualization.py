@@ -1,4 +1,3 @@
-import os
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -7,8 +6,7 @@ def main():
   print("=== Task 4: Data Visualization with Matplotlib ===\n")
 
   # Load and clean dataset
-  base_dir = os.path.dirname(__file__)
-  df = pd.read_csv(os.path.join(base_dir, "student_performance.csv"))
+  df = pd.read_csv("student_performance.csv")
   df = df.drop_duplicates().copy()
   df["Hours_Studied"] = df["Hours_Studied"].fillna(
       round(df["Hours_Studied"].mean(), 1)
@@ -29,7 +27,7 @@ def main():
   plt.ylim(0, 105)
   plt.grid(axis="y", linestyle="--", alpha=0.5)
   plt.tight_layout()
-  plt.savefig(os.path.join(base_dir, "chart1_bar_dept_marks.png"), dpi=150)
+  plt.savefig("chart1_bar_dept_marks.png", dpi=150)
   plt.show()
 
   # 2. Line Chart: Marks Trend Across Student IDs
@@ -48,7 +46,7 @@ def main():
   plt.xticks(rotation=45)
   plt.grid(True, linestyle="--", alpha=0.5)
   plt.tight_layout()
-  plt.savefig(os.path.join(base_dir, "chart2_line_student_marks.png"), dpi=150)
+  plt.savefig("chart2_line_student_marks.png", dpi=150)
   plt.show()
 
   # 3. Histogram: Distribution of Student Marks
@@ -59,7 +57,7 @@ def main():
   plt.ylabel("Number of Students")
   plt.grid(axis="y", linestyle="--", alpha=0.5)
   plt.tight_layout()
-  plt.savefig(os.path.join(base_dir, "chart3_hist_marks_dist.png"), dpi=150)
+  plt.savefig("chart3_hist_marks_dist.png", dpi=150)
   plt.show()
 
   # 4. Scatter Plot: Hours Studied vs. Marks Scored
@@ -72,7 +70,7 @@ def main():
   plt.ylabel("Marks")
   plt.grid(True, linestyle="--", alpha=0.5)
   plt.tight_layout()
-  plt.savefig(os.path.join(base_dir, "chart4_scatter_hours_marks.png"), dpi=150)
+  plt.savefig("chart4_scatter_hours_marks.png", dpi=150)
   plt.show()
 
   print("All 4 charts generated and saved in InternNova_Week2!")

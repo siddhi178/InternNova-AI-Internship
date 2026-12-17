@@ -15,7 +15,7 @@ def main():
   print("1. Created Sample DataFrame:\n", sample_df)
 
   # 2. Load the CSV dataset
-  csv_path = os.path.join(os.path.dirname(__file__), "student_performance.csv")
+  csv_path = "student_performance.csv"
   df = pd.read_csv(csv_path)
   print("\n2. Loaded 'student_performance.csv' successfully!")
 
